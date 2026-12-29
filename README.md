@@ -29,7 +29,7 @@ Vyžaduje Home Assistant 2025.1.0 nebo novější, HACS a běžící kompatibiln
 Po přidání integrace v Nastavení → Nástěnky → tři tečky → Zdroje (pokročilý režim profilu) přidejte jednou nový zdroj typu **JavaScript modul**:
 
 ```text
-/lumenize_terarium/lumenize-terarium-card.js?v=1.3
+/lumenize_terarium/lumenize-terarium-card.js?v=1.4
 ```
 
 Obnovte stránku prohlížeče. Kartu přidejte jako ruční YAML kartu:
@@ -37,6 +37,7 @@ Obnovte stránku prohlížeče. Kartu přidejte jako ruční YAML kartu:
 ```yaml
 type: custom:lumenize-terarium-card
 title: Terárium
+# initial_tab: weather  # volitelné otevření rovnou na Počasí
 ```
 
 Vlastní panel nebo podstránku můžete vytvořit podle ukázky v [examples/UKAZKA_PODSTRANKY.yaml](examples/UKAZKA_PODSTRANKY.yaml). Integrace sama nepřepisuje dashboardy ani jejich konfiguraci. Pokud byly zdroje dříve přidány ručně z /local, nahraďte zdroj výše a ponechte jen jednu verzi karty. Při dalším vydání stačí aktualizovat integraci v HACS a restartovat HA; při potížích s cache obnovte stránku.
@@ -61,6 +62,8 @@ Z blueprintu vytvořte automatizaci. Vyberte čtyři poruchové binární senzor
 - Stav testování: syntaktická kontrola Pythonu a JavaScriptu, simulovaný API server, 169 případů shody plánovače s Android aplikací, simulované ovládání karty v prohlížeči. Nasazení na konkrétní HA a HACS musí ověřit uživatel.
 
 ## Verze
+
+- 1.4.0: karta včetně boxů s časy, křivek, tlačítek a výstrah dědí aktivní motiv Home Assistantu. Při automatickém přepínání se barvy aktualizují bez zásahu do konfigurace. Kompaktní přehled pro tablet na šířku, graf a výhled vedle sebe; žlutý ukazatel aktuálního času a interpolovaného plánovaného jasu; limit jasu v Počasí; odstranění běžného nápisu Úsporný režim BLE a poznámky s verzí karty. Vlastní navigace a hlavní dlaždice SM-X115 zůstávají v samostatném panelu. Pokud externí tabletový panel dříve přidával vlastní CSS, značku aktuálního času nebo přesouval části karty, odstraňte tyto již zabudované úpravy z externího panelu, aby se neaplikovaly dvakrát. Čas a jas žluté značky jsou pouze výpočtem z posledního ověřeného programu, nikoli novým měřením.
 
 - 1.3.0: detailní časová osa, přesné časy začátku náběhu a konce stmívání, délka osvětlení a časy v sedmidenním plánu. Nemění denní program ani Bluetooth. Karta funguje s aplikací 1.9 i 1.10.
 
