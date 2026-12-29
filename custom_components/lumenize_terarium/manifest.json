@@ -1,0 +1,17 @@
+{
+  "domain": "lumenize_terarium",
+  "name": "LumenIZE Terárium",
+  "version": "1.2.0",
+  "config_flow": true,
+  "documentation": "https://github.com/Tomajzlik/lumenize-terarium-ha",
+  "iot_class": "local_polling",
+  "codeowners": [
+    "@Tomajzlik"
+  ],
+  "requirements": [],
+  "integration_type": "device",
+  "issue_tracker": "https://github.com/Tomajzlik/lumenize-terarium-ha/issues",
+  "dependencies": [
+    "http"
+  ]
+}

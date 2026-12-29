@@ -1,0 +1,4 @@
+DOMAIN = "lumenize_terarium"
+DEFAULT_PORT = 8080
+DEFAULT_USERNAME = ""
+DEFAULT_PASSWORD = ""

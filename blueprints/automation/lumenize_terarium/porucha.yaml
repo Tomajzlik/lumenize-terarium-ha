@@ -1,0 +1,57 @@
+blueprint:
+  name: LumenIZE Terárium – upozornění na poruchu
+  description: Upozorní na problém Bluetooth, zmeškaný přenos, neověřený zápis, odmítnutý PIN nebo nedostupný tablet. Nemění svítidlo.
+  domain: automation
+  input:
+    problems:
+      name: Poruchové senzory
+      description: Vyber binární senzory Výpadek Bluetooth, Zmeškaný denní přenos, Neověřený zápis a PIN odmítnut.
+      selector:
+        entity:
+          filter:
+            - integration: lumenize_terarium
+              domain: binary_sensor
+              device_class: problem
+          multiple: true
+    tablet:
+      name: Senzor Světelný plán
+      description: Kontroluje dostupnost tabletu.
+      selector:
+        entity:
+          filter:
+            - integration: lumenize_terarium
+              domain: sensor
+    last_error:
+      name: Senzor Poslední chyba
+      selector:
+        entity:
+          filter:
+            - integration: lumenize_terarium
+              domain: sensor
+triggers:
+  - trigger: state
+    entity_id: !input problems
+    to: "on"
+    for: "00:01:00"
+    id: problem
+  - trigger: state
+    entity_id: !input tablet
+    to: "unavailable"
+    for: "00:02:00"
+    id: tablet
+variables:
+  error_entity: !input last_error
+actions:
+  - action: persistent_notification.create
+    data:
+      title: "LumenIZE – porucha terária"
+      notification_id: "lumenize_terarium_{{ trigger.id }}"
+      message: >-
+        {% if trigger.id == 'tablet' %}
+          Řídicí tablet je nejméně dvě minuty nedostupný. Zkontroluj síť a aplikaci.
+        {% else %}
+          {{ trigger.to_state.name }} – zkontroluj diagnostiku.
+          Poslední chyba: {{ states(error_entity) }}.
+        {% endif %}
+mode: queued
+max: 5

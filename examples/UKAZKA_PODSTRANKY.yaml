@@ -1,0 +1,10 @@
+# Příklad samostatného pohledu v existujícím dashboardu (NE celý dashboard).
+title: Terárium
+path: terarium
+subview: true
+type: panel
+cards:
+  - type: custom:lumenize-terarium-card
+    title: Terárium
+# Tlačítko na hlavním panelu: tap_action.action: navigate
+# tap_action.navigation_path: /TVUJ_DASHBOARD/terarium
