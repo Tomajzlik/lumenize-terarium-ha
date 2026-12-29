@@ -29,7 +29,7 @@ Vyžaduje Home Assistant 2025.1.0 nebo novější, HACS a běžící kompatibiln
 Po přidání integrace v Nastavení → Nástěnky → tři tečky → Zdroje (pokročilý režim profilu) přidejte jednou nový zdroj typu **JavaScript modul**:
 
 ```text
-/lumenize_terarium/lumenize-terarium-card.js?v=1.2
+/lumenize_terarium/lumenize-terarium-card.js?v=1.3
 ```
 
 Obnovte stránku prohlížeče. Kartu přidejte jako ruční YAML kartu:
@@ -61,6 +61,8 @@ Z blueprintu vytvořte automatizaci. Vyberte čtyři poruchové binární senzor
 - Stav testování: syntaktická kontrola Pythonu a JavaScriptu, simulovaný API server, 169 případů shody plánovače s Android aplikací, simulované ovládání karty v prohlížeči. Nasazení na konkrétní HA a HACS musí ověřit uživatel.
 
 ## Verze
+
+- 1.3.0: detailní časová osa, přesné časy začátku náběhu a konce stmívání, délka osvětlení a časy v sedmidenním plánu. Nemění denní program ani Bluetooth. Karta funguje s aplikací 1.9 i 1.10.
 
 - 1.2.0: distribuce v jednom repozitáři HACS, grafická karta přímo z integrace, import blueprintu z GitHubu, bez předvyplněných přihlašovacích údajů.
 - 1.1.0: dashboard a rozšířená diagnostika.
