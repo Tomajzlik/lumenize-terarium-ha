@@ -24,6 +24,10 @@ Vyžaduje Home Assistant 2025.1.0 nebo novější, HACS a běžící kompatibiln
 5. Zadejte místní IPv4 adresu tabletu, port (výchozí 8080) a skutečné uživatelské jméno/heslo nastavené v aplikaci. Údaje zůstávají v konfiguraci vlastního HA.
 6. Zkontrolujte, že zařízení v HA zobrazuje stav. Doporučená je rezervace IP adresy tabletu v DHCP.
 
+## Změna IP adresy tabletu
+
+V Nastavení → Zařízení a služby otevřete integraci **LumenIZE Terárium** a v nabídce konkrétního připojení (tři tečky) vyberte **Překonfigurovat / Reconfigure**. Zadejte novou místní IPv4 a port. Přihlašovací údaje se znovu nezadávají; integrace je použije k ověření, že jde o stejné svítidlo. Pouze při úspěšném ověření se aktualizuje existující připojení a integrace se znovu načte. Entity a automatizace nejsou odstraňovány.
+
 ## Grafická karta (bez kopírování JavaScriptu)
 
 Po přidání integrace v Nastavení → Nástěnky → tři tečky → Zdroje (pokročilý režim profilu) přidejte jednou nový zdroj typu **JavaScript modul**:
@@ -62,6 +66,8 @@ Z blueprintu vytvořte automatizaci. Vyberte čtyři poruchové binární senzor
 - Stav testování: syntaktická kontrola Pythonu a JavaScriptu, simulovaný API server, 169 případů shody plánovače s Android aplikací, simulované ovládání karty v prohlížeči. Nasazení na konkrétní HA a HACS musí ověřit uživatel.
 
 ## Verze
+
+- 1.5.0: změna IP adresy a portu řídicího tabletu přes existující konfiguraci HA, s ověřením identity svítidla. Zachovává přihlášení i entity; URL zdroje karty zůstává stejná (v=1.4).
 
 - 1.4.0: karta včetně boxů s časy, křivek, tlačítek a výstrah dědí aktivní motiv Home Assistantu. Při automatickém přepínání se barvy aktualizují bez zásahu do konfigurace. Kompaktní přehled pro tablet na šířku, graf a výhled vedle sebe; žlutý ukazatel aktuálního času a interpolovaného plánovaného jasu; limit jasu v Počasí; odstranění běžného nápisu Úsporný režim BLE a poznámky s verzí karty. Vlastní navigace a hlavní dlaždice SM-X115 zůstávají v samostatném panelu. Pokud externí tabletový panel dříve přidával vlastní CSS, značku aktuálního času nebo přesouval části karty, odstraňte tyto již zabudované úpravy z externího panelu, aby se neaplikovaly dvakrát. Čas a jas žluté značky jsou pouze výpočtem z posledního ověřeného programu, nikoli novým měřením.
 

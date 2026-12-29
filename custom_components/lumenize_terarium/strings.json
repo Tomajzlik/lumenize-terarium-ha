@@ -1,1 +1,35 @@
-{"title":"LumenIZE Terárium","config":{"step":{"user":{"title":"Připojení k tabletu","description":"Zadej IP adresu a port z webového rozhraní LumenIZE Terárium. Vyžaduje verzi 1.9.","data":{"host":"IP adresa tabletu","port":"Port","username":"Uživatel","password":"Heslo"}}},"error":{"cannot_connect":"Nelze se připojit k tabletu nebo není nainstalována verze 1.9.","invalid_auth":"Chybné přihlášení nebo tablet nepovoluje přístup."},"abort":{"already_configured":"Svítidlo je již přidáno."}}}
+{
+  "title": "LumenIZE Terárium",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Připojení k tabletu",
+        "description": "Zadej IP adresu a port z webového rozhraní LumenIZE Terárium. Vyžaduje verzi 1.9.",
+        "data": {
+          "host": "IP adresa tabletu",
+          "port": "Port",
+          "username": "Uživatel",
+          "password": "Heslo"
+        }
+      },
+      "reconfigure": {
+        "title": "Změnit adresu řídicího tabletu",
+        "description": "Zadej novou místní IP adresu a port. Uživatel, heslo, entity a automatizace zůstanou beze změny. Nová adresa se uloží až po ověření stejného svítidla.",
+        "data": {
+          "host": "IP adresa tabletu",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nelze se připojit k tabletu nebo není nainstalována verze 1.9.",
+      "invalid_auth": "Chybné přihlášení nebo tablet nepovoluje přístup.",
+      "wrong_device": "Na této adrese je vybrané jiné svítidlo. Původní připojení nebylo změněno."
+    },
+    "abort": {
+      "already_configured": "Svítidlo je již přidáno.",
+      "reconfigure_successful": "Adresa tabletu byla změněna.",
+      "unique_id_mismatch": "Na nové adrese je jiné svítidlo. Původní připojení nebylo změněno."
+    }
+  }
+}
