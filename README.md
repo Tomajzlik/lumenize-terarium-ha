@@ -33,7 +33,7 @@ V Nastavení → Zařízení a služby otevřete integraci **LumenIZE Terárium*
 Po přidání integrace v Nastavení → Nástěnky → tři tečky → Zdroje (pokročilý režim profilu) přidejte jednou nový zdroj typu **JavaScript modul**:
 
 ```text
-/lumenize_terarium/lumenize-terarium-card.js?v=1.4
+/lumenize_terarium/lumenize-terarium-card.js?v=1.6
 ```
 
 Obnovte stránku prohlížeče. Kartu přidejte jako ruční YAML kartu:
@@ -66,6 +66,8 @@ Z blueprintu vytvořte automatizaci. Vyberte čtyři poruchové binární senzor
 - Stav testování: syntaktická kontrola Pythonu a JavaScriptu, simulovaný API server, 169 případů shody plánovače s Android aplikací, simulované ovládání karty v prohlížeči. Nasazení na konkrétní HA a HACS musí ověřit uživatel.
 
 ## Verze
+
+- 1.6.0: pasivní sledování jasu s aplikací 1.11. Modré body v grafu ověřeného programu jsou odečty svítidla, oranžové označují pouze orientační rozdíl nad 5 raw jednotek. Křivka je plán, ne měření; raw hodnota není procento ani měření UVB. HA nevyvolává žádné další BLE požadavky. V diagnostice jsou poslední odečet, očekávaná/hlášená raw hodnota, rozdíl a počty za sedm dní; úplná historie je v exportu APK. Dokud význam stavového bajtu neověříme na skutečném svítidle, odchylka není porucha a nezpouští žádné zásahy. Starší APK zůstává kompatibilní.
 
 - 1.5.0: změna IP adresy a portu řídicího tabletu přes existující konfiguraci HA, s ověřením identity svítidla. Zachovává přihlášení i entity; URL zdroje karty zůstává stejná (v=1.4).
 
