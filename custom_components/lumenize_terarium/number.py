@@ -3,7 +3,7 @@ from homeassistant.const import PERCENTAGE
 from homeassistant.exceptions import HomeAssistantError
 from .const import DOMAIN
 from .entity import LumenizeEntity
-from .model import percent
+from .model import current_brightness
 
 async def async_setup_entry(hass, entry, async_add_entities):
     c = hass.data[DOMAIN][entry.entry_id]
@@ -37,7 +37,7 @@ class LumenizeManual(LumenizeNumber):
 
     @property
     def native_value(self):
-        value = percent(self.data.get("deviceState", {}).get("raw"))
+        value = current_brightness(self.data)["percent"]
         return min(value, self.native_max_value) if value is not None else None
 
     async def async_set_native_value(self, value):

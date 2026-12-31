@@ -1,10 +1,10 @@
 # LumenIZE Terárium – Home Assistant
 
-Česká lokální integrace pro vlastní řídicí aplikaci **LumenIZE Terárium 1.9** (API 2), která běží na Android tabletu. Podporuje jedno svítidlo Arcadia LumenIZE ProT5. Integrace není oficiálním produktem Arcadia a nekomunikuje se svítidlem přímo. Samotná Android aplikace je samostatný předpoklad.
+Česká lokální integrace pro vlastní řídicí aplikaci **LumenIZE Terárium 1.12** (API 2), která běží na Android tabletu. Podporuje jedno svítidlo Arcadia LumenIZE ProT5. Integrace není oficiálním produktem Arcadia a nekomunikuje se svítidlem přímo. Samotná Android aplikace je samostatný předpoklad.
 
 ## Co umí
 
-- Ověřený režim, naposledy odečtený jas a naposledy přenesený den.
+- Ověřený režim, aktuální plánovaný jas a naposledy přenesený den.
 - Sedmidenní výhled světelného programu, sezónní a tropické klima.
 - Ovládání počasí, sezón, ručního jasu a limitu jasu.
 - Diagnostiku výpadků, zmeškaného přenosu, neověřeného zápisu a PINu.
@@ -33,7 +33,7 @@ V Nastavení → Zařízení a služby otevřete integraci **LumenIZE Terárium*
 Po přidání integrace v Nastavení → Nástěnky → tři tečky → Zdroje (pokročilý režim profilu) přidejte jednou nový zdroj typu **JavaScript modul**:
 
 ```text
-/lumenize_terarium/lumenize-terarium-card.js?v=1.6
+/lumenize_terarium/lumenize-terarium-card.js?v=1.7
 ```
 
 Obnovte stránku prohlížeče. Kartu přidejte jako ruční YAML kartu:
@@ -58,7 +58,7 @@ Z blueprintu vytvořte automatizaci. Vyberte čtyři poruchové binární senzor
 
 ## Důležité poznámky
 
-- Karta odlišuje poslední ověřený režim od návrhu budoucího programu. Odečet jasu není živé měření; při nedostupnosti tabletu nelze zjistit aktuální stav svítidla.
+- Karta odlišuje poslední ověřený režim od návrhu budoucího programu. Plánovaný jas je očekávaná hodnota z potvrzené křivky (nebo nastavený ruční jas), nikoli živé měření. Při neověřeném zápisu, neznámém profilu nebo nedostupnosti tabletu není hodnota dostupná. Stavový údaj raw v AUTO se během cyklu nemění a je pouze v diagnostice.
 - Změny plánovací konfigurace se ukládají do tabletu. Aktuální program se nezmění, dokud není výslovně spuštěn nový režim nebo dokud nenastane naplánovaný denní přenos.
 - Plné úpravy časů, profilů a pravděpodobností zůstávají v tabletové aplikaci.
 - API je určeno pro důvěryhodnou místní síť. Nevystavujte port tabletu přímo do internetu; nepoužívejte stejné heslo pro další služby.
@@ -66,6 +66,8 @@ Z blueprintu vytvořte automatizaci. Vyberte čtyři poruchové binární senzor
 - Stav testování: syntaktická kontrola Pythonu a JavaScriptu, simulovaný API server, 169 případů shody plánovače s Android aplikací, simulované ovládání karty v prohlížeči. Nasazení na konkrétní HA a HACS musí ověřit uživatel.
 
 ## Verze
+
+- 1.7.0: oprava interpretace jasu po testu skutečného svítidla. V režimu AUTO vrací stavový bajt hodnotu z aktivace programu, nikoli aktuální výstup. Původní entita jasu zachovává unikátní ID a nyní poskytuje plánovaný jas z naposledy ověřeného programu podle času tabletu (ruční režim: nastavená hodnota). Aktualizuje se běžným 30s HTTP čtením bez dalších BLE požadavků. Graf zobrazuje pouze plán a ukazatel, raw zůstává v diagnostice. Dřívější entity očekávané raw hodnoty a odchylky se již nevytvářejí; případné nedostupné staré entity lze odstranit. Platí i pro API 2 aplikace 1.11 při aktualizaci pouze HA.
 
 - 1.6.0: pasivní sledování jasu s aplikací 1.11. Modré body v grafu ověřeného programu jsou odečty svítidla, oranžové označují pouze orientační rozdíl nad 5 raw jednotek. Křivka je plán, ne měření; raw hodnota není procento ani měření UVB. HA nevyvolává žádné další BLE požadavky. V diagnostice jsou poslední odečet, očekávaná/hlášená raw hodnota, rozdíl a počty za sedm dní; úplná historie je v exportu APK. Dokud význam stavového bajtu neověříme na skutečném svítidle, odchylka není porucha a nezpouští žádné zásahy. Starší APK zůstává kompatibilní.
 
